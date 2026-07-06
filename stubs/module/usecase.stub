@@ -1,0 +1,20 @@
+<?php
+
+namespace App\Modules\{{moduleName}}\UseCases;
+
+use App\Modules\{{moduleName}}\Repositories\{{moduleName}}RepositoryInterface;
+
+class {{moduleName}}UseCase
+{
+    protected {{moduleName}}RepositoryInterface ${{moduleNameCamel}}Repository;
+
+    public function __construct({{moduleName}}RepositoryInterface ${{moduleNameCamel}}Repository)
+    {
+        $this->{{moduleNameCamel}}Repository = ${{moduleNameCamel}}Repository;
+    }
+
+    public function execute()
+    {
+        // Implement usecase business logic here
+    }
+}

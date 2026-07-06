@@ -1,0 +1,73 @@
+<?php
+
+namespace App\Modules\{{moduleName}}\Controllers;
+
+use App\Http\Controllers\Controller;
+use App\Modules\{{moduleName}}\DTOs\{{moduleName}}DTO;
+use App\Modules\{{moduleName}}\Services\{{moduleName}}Service;
+use Illuminate\Http\Request;
+
+class {{moduleName}}Controller extends Controller
+{
+    protected {{moduleName}}Service ${{moduleNameCamel}}Service;
+
+    public function __construct({{moduleName}}Service ${{moduleNameCamel}}Service)
+    {
+        $this->{{moduleNameCamel}}Service = ${{moduleNameCamel}}Service;
+    }
+
+    public function index()
+    {
+        return response()->json($this->{{moduleNameCamel}}Service->getAll{{moduleNamePlural}}());
+    }
+
+    public function show($id)
+    {
+        ${{moduleNameCamel}} = $this->{{moduleNameCamel}}Service->get{{moduleName}}ById($id);
+        
+        if (!${{moduleNameCamel}}) {
+            return response()->json(['message' => '{{moduleName}} not found'], 404);
+        }
+
+        return response()->json(${{moduleNameCamel}});
+    }
+
+    public function store(Request $request)
+    {
+        $request->validate([
+            'name' => 'required|string|max:255',
+        ]);
+
+        ${{moduleNameCamel}}DTO = new {{moduleName}}DTO($request->all());
+        ${{moduleNameCamel}} = $this->{{moduleNameCamel}}Service->create{{moduleName}}(${{moduleNameCamel}}DTO);
+
+        return response()->json(${{moduleNameCamel}}, 201);
+    }
+
+    public function update(Request $request, $id)
+    {
+        $request->validate([
+            'name' => 'sometimes|string|max:255',
+        ]);
+
+        ${{moduleNameCamel}}DTO = new {{moduleName}}DTO($request->all());
+        ${{moduleNameCamel}} = $this->{{moduleNameCamel}}Service->update{{moduleName}}($id, ${{moduleNameCamel}}DTO);
+
+        if (!${{moduleNameCamel}}) {
+            return response()->json(['message' => '{{moduleName}} not found'], 404);
+        }
+
+        return response()->json(${{moduleNameCamel}});
+    }
+
+    public function destroy($id)
+    {
+        $deleted = $this->{{moduleNameCamel}}Service->delete{{moduleName}}($id);
+
+        if (!$deleted) {
+            return response()->json(['message' => '{{moduleName}} not found'], 404);
+        }
+
+        return response()->json(['message' => '{{moduleName}} deleted successfully']);
+    }
+}

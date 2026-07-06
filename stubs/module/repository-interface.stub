@@ -1,0 +1,10 @@
+<?php
+
+namespace App\Modules\{{moduleName}}\Repositories;
+
+use App\Core\Repositories\BaseRepositoryInterface;
+
+interface {{moduleName}}RepositoryInterface extends BaseRepositoryInterface
+{
+    // Define specific methods for {{moduleName}} repository here
+}

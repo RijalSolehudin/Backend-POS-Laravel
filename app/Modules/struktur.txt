@@ -1,0 +1,32 @@
+.
+├── Auth
+│   ├── Controllers
+│   │   └── AuthController.php
+│   ├── DTOs
+│   │   └── AuthDTO.php
+│   ├── Models
+│   │   └── Auth.php
+│   ├── Repositories
+│   │   ├── AuthRepository.php
+│   │   └── AuthRepositoryInterface.php
+│   ├── Routes
+│   │   └── api.php
+│   └── Services
+│       └── AuthService.php
+├── User
+│   ├── Controllers
+│   │   └── UserController.php
+│   ├── DTOs
+│   │   └── UserDTO.php
+│   ├── Models
+│   │   └── User.php
+│   ├── Repositories
+│   │   ├── UserRepository.php
+│   │   └── UserRepositoryInterface.php
+│   ├── Routes
+│   │   └── api.php
+│   └── Services
+│       └── UserService.php
+└── struktur.txt
+
+15 directories, 15 files

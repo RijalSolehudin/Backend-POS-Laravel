@@ -1,0 +1,14 @@
+<?php
+
+namespace App\Modules\{{moduleName}}\Repositories;
+
+use App\Core\Repositories\BaseRepository;
+use App\Modules\{{moduleName}}\Models\{{moduleName}};
+
+class {{moduleName}}Repository extends BaseRepository implements {{moduleName}}RepositoryInterface
+{
+    public function __construct({{moduleName}} $model)
+    {
+        parent::__construct($model);
+    }
+}

@@ -1,0 +1,41 @@
+<?php
+
+namespace App\Modules\{{moduleName}}\Services;
+
+use App\Modules\{{moduleName}}\DTOs\{{moduleName}}DTO;
+use App\Modules\{{moduleName}}\Repositories\{{moduleName}}RepositoryInterface;
+
+class {{moduleName}}Service
+{
+    protected {{moduleName}}RepositoryInterface ${{moduleNameCamel}}Repository;
+
+    public function __construct({{moduleName}}RepositoryInterface ${{moduleNameCamel}}Repository)
+    {
+        $this->{{moduleNameCamel}}Repository = ${{moduleNameCamel}}Repository;
+    }
+
+    public function getAll{{moduleNamePlural}}()
+    {
+        return $this->{{moduleNameCamel}}Repository->all();
+    }
+
+    public function get{{moduleName}}ById(int $id)
+    {
+        return $this->{{moduleNameCamel}}Repository->find($id);
+    }
+
+    public function create{{moduleName}}({{moduleName}}DTO ${{moduleNameCamel}}DTO)
+    {
+        return $this->{{moduleNameCamel}}Repository->create(${{moduleNameCamel}}DTO->toArray());
+    }
+
+    public function update{{moduleName}}(int $id, {{moduleName}}DTO ${{moduleNameCamel}}DTO)
+    {
+        return $this->{{moduleNameCamel}}Repository->update($id, ${{moduleNameCamel}}DTO->toArray());
+    }
+
+    public function delete{{moduleName}}(int $id)
+    {
+        return $this->{{moduleNameCamel}}Repository->delete($id);
+    }
+}

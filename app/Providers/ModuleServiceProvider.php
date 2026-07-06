@@ -14,6 +14,10 @@ class ModuleServiceProvider extends ServiceProvider
     {
         // Bind Repositories to their Interfaces here
         $this->app->bind(
+            \App\Modules\Auth\Repositories\AuthRepositoryInterface::class,
+            \App\Modules\Auth\Repositories\AuthRepository::class
+        );
+        $this->app->bind(
             \App\Modules\User\Repositories\UserRepositoryInterface::class,
             \App\Modules\User\Repositories\UserRepository::class
         );

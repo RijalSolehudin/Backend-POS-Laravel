@@ -1,0 +1,12 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Modules\{{moduleName}}\Controllers\{{moduleName}}Controller;
+
+Route::prefix('api/{{moduleNamePluralLower}}')->group(function () {
+    Route::get('/', [{{moduleName}}Controller::class, 'index']);
+    Route::post('/', [{{moduleName}}Controller::class, 'store']);
+    Route::get('/{id}', [{{moduleName}}Controller::class, 'show']);
+    Route::put('/{id}', [{{moduleName}}Controller::class, 'update']);
+    Route::delete('/{id}', [{{moduleName}}Controller::class, 'destroy']);
+});
